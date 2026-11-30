@@ -8,42 +8,55 @@
   <link rel="stylesheet" href="css/style.css">
   <style>
 
-    /* ── GOVERNANCE CARDS ── */
-    .gov-card {
-      background: #fff;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      border-top: 3px solid #B89A2E;
-      padding: 20px;
-    }
-    .gov-card__title {
-      font-size: 16px;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .gov-card__body {
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    /* ── CENTERED CARD ROW (Outer Life) ── */
-    .card-center-row {
+    /* ── GOVERNANCE TABS ── */
+    .gov-tabs {
       display: flex;
-      justify-content: center;
-      margin-top: 14px;
-    }
-    .card-center-row .gov-card {
-      width: calc(50% - 7px);
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
     }
 
-    /* ── COMMUNITY CARDS ── */
+    .gov-tab {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 9px 16px;
+      border-radius: 4px;
+      border: 2px solid var(--gold);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .gov-tab:hover { background: var(--sand); }
+
+    .gov-tab.active {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* ── TAB PANELS ── */
+    .gov-panel { display: none; }
+    .gov-panel.active { display: block; }
+
+    .gov-panel__intro {
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    /* ── PROGRAM CARDS (inside panels) ── */
     .prog-card {
       background: #fff;
       border-radius: 7px;
       border: 1px solid var(--border);
-      border-top: 3px solid #3B5E45;
+      border-top: 3px solid var(--sage);
       padding: 20px;
     }
     .prog-card__title {
@@ -58,18 +71,31 @@
       line-height: 1.7;
       margin-bottom: 12px;
     }
+    .prog-card__body:last-child { margin-bottom: 0; }
     .prog-card__link {
       font-family: var(--sans);
       font-size: 12px;
-      color: #3B5E45;
+      color: var(--sage);
       text-decoration: none;
       letter-spacing: 0.03em;
     }
     .prog-card__link:hover { text-decoration: underline; }
 
+    /* ── PLACEHOLDER NOTE ── */
+    .coming-soon {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--subtle);
+      font-style: italic;
+      padding: 20px;
+      background: var(--sand);
+      border-radius: 6px;
+      border: 1px dashed var(--border);
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 600px) {
-      .card-center-row .gov-card { width: 100%; }
+      .gov-tab { font-size: 11px; padding: 8px 12px; }
     }
   </style>
 </head>
@@ -103,63 +129,67 @@
   <section class="section section--white" id="governance">
     <p class="section-eyebrow" style="color:#B89A2E;">Governance &amp; structure</p>
     <h2 class="section-title">How we organize and care for one another.</h2>
-    <p class="section-desc">Southside is locally governed and congregationally led. These teams keep our community connected, coordinated, and cared for.</p>
+    <p class="section-desc">Southside is locally governed and congregationally led. Select a team below to learn more.</p>
 
-    <div class="grid-2">
-      <div class="gov-card">
-        <h3 class="gov-card__title">Pastors &amp; elders</h3>
-        <p class="gov-card__body">A team of five fulfilling specific roles in worship and care, building networks of support for people experiencing illness or crisis.</p>
-      </div>
-      <div class="gov-card">
-        <h3 class="gov-card__title">Church board</h3>
-        <p class="gov-card__body">Together with our congregational chair, secretary, and treasurer, team leaders and pastors meet to articulate vision and serve as a coordinating hub.</p>
-      </div>
-      <div class="gov-card">
-        <h3 class="gov-card__title">Inner life</h3>
-        <p class="gov-card__body">Coordinates worship, faith formation, and social functions. We offer quest faith formation for families, mini-retreats 4–6 times a year, and monthly movie nights exploring faith and culture.</p>
-      </div>
-      <div class="gov-card">
-        <h3 class="gov-card__title">Stewardship life</h3>
-        <p class="gov-card__body">Coordinates volunteers, communication, financial management, and property management and maintenance.</p>
+    <!-- Tab buttons -->
+    <div class="gov-tabs" role="tablist">
+      <button class="gov-tab active" role="tab" aria-selected="true"  onclick="showTab('pastors-elders')">Pastors &amp; Elders</button>
+      <button class="gov-tab"        role="tab" aria-selected="false" onclick="showTab('church-board')">Church Board</button>
+      <button class="gov-tab"        role="tab" aria-selected="false" onclick="showTab('inner-life')">Inner Life</button>
+      <button class="gov-tab"        role="tab" aria-selected="false" onclick="showTab('stewardship-life')">Stewardship Life</button>
+      <button class="gov-tab"        role="tab" aria-selected="false" onclick="showTab('outer-life')">Outer Life</button>
+    </div>
+
+    <!-- ── PASTORS & ELDERS ── -->
+    <div id="pastors-elders" class="gov-panel active">
+      <p class="gov-panel__intro">A team of five fulfilling specific roles in worship and care, building networks of support for people experiencing illness or crisis.</p>
+      <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+    </div>
+
+    <!-- ── CHURCH BOARD ── -->
+    <div id="church-board" class="gov-panel">
+      <p class="gov-panel__intro">Together with our congregational chair, secretary, and treasurer, team leaders and pastors meet to articulate vision and serve as a coordinating hub.</p>
+      <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+    </div>
+
+    <!-- ── INNER LIFE ── -->
+    <div id="inner-life" class="gov-panel">
+      <p class="gov-panel__intro">Coordinates worship, faith formation, and social functions. We offer quest faith formation for families, mini-retreats 4–6 times a year, and monthly movie nights exploring faith and culture.</p>
+      <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+    </div>
+
+    <!-- ── STEWARDSHIP LIFE ── -->
+    <div id="stewardship-life" class="gov-panel">
+      <p class="gov-panel__intro">Coordinates volunteers, communication, financial management, and property management and maintenance.</p>
+      <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+    </div>
+
+    <!-- ── OUTER LIFE ── -->
+    <div id="outer-life" class="gov-panel">
+      <p class="gov-panel__intro">Coordinates Southside's relationships with sister churches, ecumenical relations, monthly mission projects, and ongoing outreach and advocacy in the wider community.</p>
+
+      <div class="grid-2">
+        <div class="prog-card">
+          <h3 class="prog-card__title">Recycling</h3>
+          <p class="prog-card__body">We recycle a wide variety of items including single stream, bottle caps, styrofoam, athletic shoes, metals, and batteries — treating our property as a microcosm of the ecosphere.</p>
+          <a class="prog-card__link" href="connect.html">Questions? Get in touch →</a>
+        </div>
+        <div class="prog-card">
+          <h3 class="prog-card__title">Rummage sale</h3>
+          <p class="prog-card__body">Our annual sale each May and our ongoing Marketplace auction — a beloved community tradition that brings neighbors together and supports our mission.</p>
+        </div>
+        <div class="prog-card">
+          <h3 class="prog-card__title">Healing grief</h3>
+          <p class="prog-card__body">Six-week groups where participants tell the story of who they lost, following weekly prompts. Customized to preferred times, focused on sharing rather than instruction.</p>
+          <a class="prog-card__link" href="connect.html">Get in touch →</a>
+        </div>
+        <div class="prog-card">
+          <h3 class="prog-card__title">Uganda education</h3>
+          <p class="prog-card__body">A long-term mission partnership with SITEAW to educate girls in rural villages in Uganda — one of our most meaningful expressions of global neighbor love.</p>
+        </div>
       </div>
     </div>
 
-    <div class="card-center-row">
-      <div class="gov-card">
-        <h3 class="gov-card__title">Outer life</h3>
-        <p class="gov-card__body">Coordinates Southside's relationships with sister churches, ecumenical relations, monthly mission projects, and ongoing outreach and advocacy in the wider community.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════
-       COMMUNITY PROGRAMS
-  ══════════════════════════════════════ -->
-  <section class="section section--sand" id="programs">
-    <p class="section-eyebrow" style="color:#3B5E45;">Community programs</p>
-    <h2 class="section-title">How we serve our neighbors and the world.</h2>
-    <p class="section-desc">These are the hands-on ministries where our faith gets lived out loud — locally, regionally, and globally.</p>
-
-    <div class="grid-2">
-      <div class="prog-card">
-        <h3 class="prog-card__title">Recycling</h3>
-        <p class="prog-card__body">We recycle a wide variety of items including single stream, bottle caps, styrofoam, athletic shoes, metals, and batteries — treating our property as a microcosm of the ecosphere.</p>
-        <a class="prog-card__link" href="connect.html">Questions? Get in touch →</a>
-      </div>
-      <div class="prog-card">
-        <h3 class="prog-card__title">Rummage sale</h3>
-        <p class="prog-card__body">Our annual sale each May and our ongoing Marketplace auction — a beloved community tradition that brings neighbors together and supports our mission.</p>
-      </div>
-      <div class="prog-card">
-        <h3 class="prog-card__title">Healing grief</h3>
-        <p class="prog-card__body">Six-week groups where participants tell the story of who they lost, following weekly prompts. Customized to preferred times, focused on sharing rather than instruction.</p>
-        <a class="prog-card__link" href="connect.html">Get in touch →</a>
-      </div>
-      <div class="prog-card">
-        <h3 class="prog-card__title">Uganda education</h3>
-        <p class="prog-card__body">A long-term mission partnership with SITEAW to educate girls in rural villages in Uganda — one of our most meaningful expressions of global neighbor love.</p>
-      </div>
-    </div>
   </section>
 
   <!-- ── FOOTER ── -->
@@ -181,6 +211,25 @@
   </footer>
 
 </div><!-- /.site -->
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.gov-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.gov-panel').forEach(p => p.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+    const btn = [...document.querySelectorAll('.gov-tab')].find(t =>
+      t.getAttribute('onclick').includes(id)
+    );
+    if (btn) {
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+  }
+</script>
 
 </body>
 </html>
