@@ -283,3 +283,59 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* AFFILIATIONS */
+.affiliations {
+  padding: 18px 32px 22px;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+}
+.affiliations__label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--subtle);
+  margin-bottom: 10px;
+}
+.affiliations__row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.affil-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  transition: opacity 0.15s;
+}
+.affil-badge:hover { opacity: 0.75; }
+.affil-badge img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.affil-badge__name {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sage);
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .affiliations__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
