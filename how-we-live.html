@@ -12,8 +12,9 @@
     .gov-tabs {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 6px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .gov-tab {
@@ -28,19 +29,60 @@
       background: #fff;
       color: var(--text);
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.15s, color 0.15s, opacity 0.2s, font-size 0.2s, padding 0.2s;
     }
 
-    .gov-tab:hover { background: var(--sand); }
+    .gov-tab:hover:not(.active) { background: var(--sand); }
 
+    /* Active tab: muted, smaller, not clickable — it's "been promoted" */
     .gov-tab.active {
-      background: var(--gold);
-      color: #fff;
+      background: var(--sand);
+      color: var(--subtle);
+      border-color: var(--border);
+      font-size: 10px;
+      padding: 7px 12px;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* ── ACTIVE TITLE BAR ── */
+    .gov-title-bar {
+      text-align: center;
+      margin-bottom: 24px;
+      min-height: 52px; /* prevents layout jump during transition */
+    }
+
+    .gov-title-bar__name {
+      display: inline-block;
+      font-size: 26px;
+      font-weight: normal;
+      color: var(--text);
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 6px;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .gov-title-bar__name.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ── TAB PANELS ── */
-    .gov-panel { display: none; }
-    .gov-panel.active { display: block; }
+    .gov-panel-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s ease;
+    }
+
+    .gov-panel-wrap.open {
+      grid-template-rows: 1fr;
+    }
+
+    .gov-panel-inner {
+      overflow: hidden;
+    }
 
     .gov-panel__intro {
       font-family: var(--sans);
@@ -51,7 +93,7 @@
       max-width: 600px;
     }
 
-    /* ── PROGRAM CARDS (inside panels) ── */
+    /* ── PROGRAM CARDS ── */
     .prog-card {
       background: #fff;
       border-radius: 7px;
@@ -96,6 +138,8 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 600px) {
       .gov-tab { font-size: 11px; padding: 8px 12px; }
+      .gov-tab.active { font-size: 9px; padding: 6px 10px; }
+      .gov-title-bar__name { font-size: 20px; }
     }
   </style>
 </head>
@@ -131,61 +175,85 @@
     <h2 class="section-title">How we organize and care for one another.</h2>
     <p class="section-desc">Southside is locally governed and congregationally led. Select a team below to learn more.</p>
 
-    <!-- Tab buttons -->
+    <!-- Tab buttons — order: Pastors, Board, Inner, Outer, Stewardship -->
     <div class="gov-tabs" role="tablist">
-      <button class="gov-tab active" role="tab" aria-selected="true"  onclick="showTab('pastors-elders')">Pastors &amp; Elders</button>
-      <button class="gov-tab"        role="tab" aria-selected="false" onclick="showTab('church-board')">Church Board</button>
-      <button class="gov-tab"        role="tab" aria-selected="false" onclick="showTab('inner-life')">Inner Life</button>
-      <button class="gov-tab"        role="tab" aria-selected="false" onclick="showTab('stewardship-life')">Stewardship Life</button>
-      <button class="gov-tab"        role="tab" aria-selected="false" onclick="showTab('outer-life')">Outer Life</button>
+      <button class="gov-tab active" role="tab" data-target="pastors-elders" data-label="Pastors &amp; Elders">Pastors &amp; Elders</button>
+      <button class="gov-tab"        role="tab" data-target="church-board"    data-label="Church Board">Church Board</button>
+      <button class="gov-tab"        role="tab" data-target="inner-life"      data-label="Inner Life">Inner Life</button>
+      <button class="gov-tab"        role="tab" data-target="outer-life"      data-label="Outer Life">Outer Life</button>
+      <button class="gov-tab"        role="tab" data-target="stewardship-life" data-label="Stewardship Life">Stewardship Life</button>
+    </div>
+
+    <!-- Animated title bar -->
+    <div class="gov-title-bar">
+      <h3 class="gov-title-bar__name" id="gov-active-title">Pastors &amp; Elders</h3>
     </div>
 
     <!-- ── PASTORS & ELDERS ── -->
-    <div id="pastors-elders" class="gov-panel active">
-      <p class="gov-panel__intro">A team of five fulfilling specific roles in worship and care, building networks of support for people experiencing illness or crisis.</p>
-      <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+    <div class="gov-panel-wrap open" id="pastors-elders">
+      <div class="gov-panel-inner">
+        <div style="padding-bottom: 4px;">
+          <p class="gov-panel__intro">A team of five fulfilling specific roles in worship and care, building networks of support for people experiencing illness or crisis.</p>
+          <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+        </div>
+      </div>
     </div>
 
     <!-- ── CHURCH BOARD ── -->
-    <div id="church-board" class="gov-panel">
-      <p class="gov-panel__intro">Together with our congregational chair, secretary, and treasurer, team leaders and pastors meet to articulate vision and serve as a coordinating hub.</p>
-      <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+    <div class="gov-panel-wrap" id="church-board">
+      <div class="gov-panel-inner">
+        <div style="padding-bottom: 4px;">
+          <p class="gov-panel__intro">Together with our congregational chair, secretary, and treasurer, team leaders and pastors meet to articulate vision and serve as a coordinating hub.</p>
+          <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+        </div>
+      </div>
     </div>
 
     <!-- ── INNER LIFE ── -->
-    <div id="inner-life" class="gov-panel">
-      <p class="gov-panel__intro">Coordinates worship, faith formation, and social functions. We offer quest faith formation for families, mini-retreats 4–6 times a year, and monthly movie nights exploring faith and culture.</p>
-      <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
-    </div>
-
-    <!-- ── STEWARDSHIP LIFE ── -->
-    <div id="stewardship-life" class="gov-panel">
-      <p class="gov-panel__intro">Coordinates volunteers, communication, financial management, and property management and maintenance.</p>
-      <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+    <div class="gov-panel-wrap" id="inner-life">
+      <div class="gov-panel-inner">
+        <div style="padding-bottom: 4px;">
+          <p class="gov-panel__intro">Coordinates worship, faith formation, and social functions. We offer quest faith formation for families, mini-retreats 4–6 times a year, and monthly movie nights exploring faith and culture.</p>
+          <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
+        </div>
+      </div>
     </div>
 
     <!-- ── OUTER LIFE ── -->
-    <div id="outer-life" class="gov-panel">
-      <p class="gov-panel__intro">Coordinates Southside's relationships with sister churches, ecumenical relations, monthly mission projects, and ongoing outreach and advocacy in the wider community.</p>
+    <div class="gov-panel-wrap" id="outer-life">
+      <div class="gov-panel-inner">
+        <div style="padding-bottom: 4px;">
+          <p class="gov-panel__intro">Coordinates Southside's relationships with sister churches, ecumenical relations, monthly mission projects, and ongoing outreach and advocacy in the wider community.</p>
+          <div class="grid-2">
+            <div class="prog-card">
+              <h3 class="prog-card__title">Recycling</h3>
+              <p class="prog-card__body">We recycle a wide variety of items including single stream, bottle caps, styrofoam, athletic shoes, metals, and batteries — treating our property as a microcosm of the ecosphere.</p>
+              <a class="prog-card__link" href="connect.html">Questions? Get in touch →</a>
+            </div>
+            <div class="prog-card">
+              <h3 class="prog-card__title">Rummage sale</h3>
+              <p class="prog-card__body">Our annual sale each May and our ongoing Marketplace auction — a beloved community tradition that brings neighbors together and supports our mission.</p>
+            </div>
+            <div class="prog-card">
+              <h3 class="prog-card__title">Healing grief</h3>
+              <p class="prog-card__body">Six-week groups where participants tell the story of who they lost, following weekly prompts. Customized to preferred times, focused on sharing rather than instruction.</p>
+              <a class="prog-card__link" href="connect.html">Get in touch →</a>
+            </div>
+            <div class="prog-card">
+              <h3 class="prog-card__title">Uganda education</h3>
+              <p class="prog-card__body">A long-term mission partnership with SITEAW to educate girls in rural villages in Uganda — one of our most meaningful expressions of global neighbor love.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-      <div class="grid-2">
-        <div class="prog-card">
-          <h3 class="prog-card__title">Recycling</h3>
-          <p class="prog-card__body">We recycle a wide variety of items including single stream, bottle caps, styrofoam, athletic shoes, metals, and batteries — treating our property as a microcosm of the ecosphere.</p>
-          <a class="prog-card__link" href="connect.html">Questions? Get in touch →</a>
-        </div>
-        <div class="prog-card">
-          <h3 class="prog-card__title">Rummage sale</h3>
-          <p class="prog-card__body">Our annual sale each May and our ongoing Marketplace auction — a beloved community tradition that brings neighbors together and supports our mission.</p>
-        </div>
-        <div class="prog-card">
-          <h3 class="prog-card__title">Healing grief</h3>
-          <p class="prog-card__body">Six-week groups where participants tell the story of who they lost, following weekly prompts. Customized to preferred times, focused on sharing rather than instruction.</p>
-          <a class="prog-card__link" href="connect.html">Get in touch →</a>
-        </div>
-        <div class="prog-card">
-          <h3 class="prog-card__title">Uganda education</h3>
-          <p class="prog-card__body">A long-term mission partnership with SITEAW to educate girls in rural villages in Uganda — one of our most meaningful expressions of global neighbor love.</p>
+    <!-- ── STEWARDSHIP LIFE ── -->
+    <div class="gov-panel-wrap" id="stewardship-life">
+      <div class="gov-panel-inner">
+        <div style="padding-bottom: 4px;">
+          <p class="gov-panel__intro">Coordinates volunteers, communication, financial management, and property management and maintenance.</p>
+          <p class="coming-soon">More detail coming soon — check back after the team shares their update.</p>
         </div>
       </div>
     </div>
@@ -213,22 +281,42 @@
 </div><!-- /.site -->
 
 <script>
-  function showTab(id) {
-    document.querySelectorAll('.gov-tab').forEach(t => {
-      t.classList.remove('active');
-      t.setAttribute('aria-selected', 'false');
-    });
-    document.querySelectorAll('.gov-panel').forEach(p => p.classList.remove('active'));
+  const titleEl = document.getElementById('gov-active-title');
 
-    document.getElementById(id).classList.add('active');
-    const btn = [...document.querySelectorAll('.gov-tab')].find(t =>
-      t.getAttribute('onclick').includes(id)
-    );
-    if (btn) {
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-    }
-  }
+  // Show title on load
+  window.addEventListener('DOMContentLoaded', () => {
+    titleEl.classList.add('visible');
+  });
+
+  document.querySelectorAll('.gov-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.target;
+      const label    = tab.dataset.label;
+
+      // 1. Fade title out
+      titleEl.classList.remove('visible');
+
+      // 2. Collapse all open panels
+      document.querySelectorAll('.gov-panel-wrap.open').forEach(p => p.classList.remove('open'));
+
+      // 3. Deactivate all tabs
+      document.querySelectorAll('.gov-tab').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+
+      // 4. After fade-out, swap title text and open new panel
+      setTimeout(() => {
+        titleEl.innerHTML = label;
+        titleEl.classList.add('visible');
+        document.getElementById(targetId).classList.add('open');
+      }, 200);
+
+      // 5. Mark this tab active
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+    });
+  });
 </script>
 
 </body>
