@@ -286,36 +286,53 @@ a { color: inherit; }
 
 /* AFFILIATIONS */
 .affiliations {
-  padding: 22px 32px;
+  padding: 18px 32px 22px;
   background: var(--cream);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
   border-top: 1px solid var(--border);
 }
 .affiliations__label {
+  display: block;
   font-family: var(--sans);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--subtle);
-  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+.affiliations__row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 .affil-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 6px 10px;
+  gap: 10px;
   text-decoration: none;
-  transition: background 0.15s;
+  color: var(--text);
+  transition: opacity 0.15s;
 }
-.affil-badge:hover { background: var(--sand); }
+.affil-badge:hover { opacity: 0.75; }
 .affil-badge img {
-  height: 40px;
-  width: auto;
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 50%;
   display: block;
+  border: 1px solid var(--border);
+}
+.affil-badge__name {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sage);
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .affiliations__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
 }
